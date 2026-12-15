@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Nilai SMP Negeri 1 Semanu</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--ink:#183247;--muted:#6b7f90;--line:#dce7f0;--bg:#f4f8fc;--white:#fff;--green:#16834a;--red:#b42318;--amber:#9a5b13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+.top{background:linear-gradient(115deg,#0e5795,#2789ca);color:white;padding:22px max(22px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;gap:13px;align-items:center}
+.logo{width:46px;height:46px;border-radius:14px;background:#ffffff25;display:grid;place-items:center;font-size:23px}
+.top h1{font-size:19px;margin:0 0 4px}
+.top p{margin:0;font-size:12px;opacity:.86}
+.wrap{max-width:1180px;margin:26px auto;padding:0 18px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #193c5810;padding:22px;margin-bottom:18px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.welcome h2{margin:0 0 6px;font-size:21px}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:var(--blue2);color:#145b96;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:18px}
+.field label{display:block;font-size:12px;font-weight:700;color:#536b7e;margin-bottom:7px}
+.field select,.field input{width:100%;border:1px solid #cbd9e5;border-radius:10px;padding:11px 12px;font-size:14px;background:white;color:var(--ink);outline:none}
+.field select:focus,.field input:focus{border-color:#3186c8;box-shadow:0 0 0 3px #3186c81a}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.tab{border:1px solid #c9d9e8;background:white;color:#476176;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.tab.active{background:#1769aa;color:white;border-color:#1769aa}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.btn{border:0;border-radius:10px;background:#1769aa;color:white;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}
+.btn.secondary{background:#eaf4ff;color:#145b96;border:1px solid #cfe3f5}
+.btn:disabled{opacity:.55;cursor:wait}
+.formula-bar{background:#f7fafd;border:1px solid var(--line);border-radius:11px;padding:10px 14px;margin:10px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:780px}
+th{background:#eaf4ff;color:#225a83;font-size:12px;text-align:left;padding:12px;position:sticky;top:0}
+td{padding:10px 12px;border-top:1px solid #edf1f5;font-size:13px;vertical-align:middle}
+td.num{text-align:center;color:#8192a0}
+.score{width:105px;padding:9px;border:1px solid #cbd9e5;border-radius:8px;font-size:14px}
+.score.invalid{border-color:var(--red);background:#fff5f5}
+.status{font-size:12px;color:#8795a1}
+.status.saved{color:var(--green);font-weight:700}
+.final-box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.final-val{font-size:14px;font-weight:700;color:var(--ink)}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.3}
+.badge.ok{background:#eaf8ef;color:var(--green);border:1px solid #bce8ce}
+.badge.warn{background:#fff8e7;color:var(--amber);border:1px solid #f4dfa5}
+.badge.err{background:#fff0ef;color:var(--red);border:1px solid #f5c2be}
+.final-sub{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.message{padding:11px 13px;border-radius:10px;font-size:13px;margin-top:12px;display:none}
+.message.ok{display:block;background:#eaf8ef;color:#176b3e}
+.message.err{display:block;background:#fff0ef;color:#a3261d}
+.empty{padding:28px;text-align:center;color:#7b8b98}
+.importbox{position:fixed;inset:0;background:#142b3d88;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}
+.importpanel{width:min(720px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px #0003}
+.importpanel textarea{width:100%;min-height:190px;border:1px solid #cbd9e5;border-radius:10px;padding:12px;font:13px monospace;resize:vertical}
+.importactions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preview{background:#f7fafd;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;font-size:13px;white-space:pre-wrap}
+.radio-card{border:1px solid #cbd9e5;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;display:block}
+.radio-card.active{border-color:#1769aa;background:#f2f8ff}
+.weight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.login{max-width:500px;margin:48px auto;padding:0 16px}
+.login .panel{text-align:left;padding:30px}
+.loginHeader{text-align:center;margin-bottom:20px}
+.loginIcon{width:62px;height:62px;background:var(--blue2);color:#1769aa;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;font-size:28px}
+.notice{background:#eaf4ff;border:1px solid #cfe3f5;border-radius:11px;padding:12px;color:#145b96;font-size:12.5px;text-align:left;margin-top:16px;line-height:1.5}
+.notice.warn{background:#fff8e7;border-color:#f4dfa5;color:#765516}
+.hidden{display:none!important}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#f7fafd;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:12px;color:#61798b}
+.stat b{display:block;color:#183247;font-size:18px;margin-bottom:2px}
+.userActions{display:flex;align-items:center;gap:10px}
+footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
+@media(max-width:800px){.grid,.weight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:17px 18px}.top h1{font-size:16px}}
+@media(max-width:480px){.grid,.weight-grid{grid-template-columns:1fr}.wrap{margin:16px auto}.panel{padding:16px}.welcome h2{font-size:18px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">📘</div>
+    <div>
+      <h1>DAFTAR NILAI GURU</h1>
+      <p>SMP NEGERI 1 SEMANU · Tahun Ajaran 2026/2027</p>
+    </div>
+  </div>
+  <div id="topUserBox" class="userActions hidden">
+    <span id="topUser" class="muted" style="color:#fff"></span>
+    <button class="btn secondary" style="padding:7px 12px;font-size:12px" onclick="logout()">Keluar</button>
+  </div>
+</header>
+
+<!-- HALAMAN LOGIN -->
+<div id="loginView" class="login">
+  <div class="panel">
+    <div class="loginHeader">
+      <div class="loginIcon">🔐</div>
+      <h2 style="margin:0 0 6px">Masuk Aplikasi Daftar Nilai</h2>
+      <p class="muted" style="margin:0">Terhubung langsung ke Google Spreadsheet SMP Negeri 1 Semanu</p>
+    </div>
+
+    <div id="apiWarning" class="notice warn hidden" style="margin-bottom:16px;margin-top:0">
+      <b>⚠️ URL Server Belum Diatur:</b><br>
+      Tempelkan URL Web App Google Apps Script pada variabel <code>APPS_SCRIPT_URL</code> di kode <code>index.html</code>, atau masukkan di bawah ini:
+      <input type="url" id="manualApiUrl" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:8px;font-size:12px">
+    </div>
+
+    <div class="field" style="margin-bottom:14px">
+      <label>Pilih Akun Terdaftar (Opsional)</label>
+      <select id="quickAccount" onchange="if(this.value) $('loginEmail').value = this.value">
+        <option value="">-- Pilih Cepat atau Ketik Email di Bawah --</option>
+        <option value="arinopriyani71@guru.smp.belajar.id">Admin Sekolah - arinopriyani71@guru.smp.belajar.id</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:16px">
+      <label>Email Akun Sekolah</label>
+      <input type="email" id="loginEmail" placeholder="contoh: nama@guru.smp.belajar.id">
+    </div>
+    <button class="btn" id="loginBtn" style="width:100%;padding:12px" onclick="handleLogin()">Masuk & Hubungkan ke Database</button>
+    <div id="loginErr" class="message err" style="margin-top:12px"></div>
+    <div class="notice">
+      <b>Database Terpusat:</b> Semua nilai yang disimpan oleh Bapak/Ibu Guru akan langsung masuk ke Google Spreadsheet SMP Negeri 1 Semanu dan dapat dipantau secara langsung oleh Admin Sekolah.
+    </div>
+  </div>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<main id="app" class="wrap hidden">
+  <section class="panel welcome">
+    <div>
+      <h2 id="greeting">Selamat datang</h2>
+      <div class="muted" id="profileInfo"></div>
+    </div>
+    <div class="pill" id="rolePill">GURU</div>
+  </section>
+
+  <section class="panel">
+    <div class="welcome">
+      <div>
+        <h2>Input dan Rekap Nilai</h2>
+        <div class="muted">Pilih periode, mata pelajaran, dan rombel yang diampu. Nilai akhir otomatis menghitung sesuai rumus tersimpan di Spreadsheet.</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="studentCount">0</b>Siswa aktif</div>
+        <div class="stat"><b id="filledCount">0</b>Nilai tersimpan</div>
+        <div class="stat"><b id="completeFinalCount">0</b>Nilai akhir siap</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label>Tahun Ajaran</label>
+        <select id="tahun">
+          <option>2026/2027</option>
+          <option>2027/2028</option>
+          <option>2025/2026</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Semester</label>
+        <select id="semester">
+          <option>Gasal</option>
+          <option>Genap</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mata Pelajaran</label>
+        <select id="mapel"></select>
+      </div>
+      <div class="field">
+        <label>Kelas / Rombel</label>
+        <select id="kelas"></select>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-type="UH" onclick="chooseType('UH',this)">Ulangan Harian</button>
+      <button class="tab" data-type="TUGAS" onclick="chooseType('TUGAS',this)">Tugas</button>
+      <button class="tab" data-type="ASTS" onclick="chooseType('ASTS',this)">ASTS</button>
+      <button class="tab" data-type="ASAS" onclick="chooseType('ASAS',this)">ASAS</button>
+    </div>
+
+    <div class="formula-bar">
+      <div>
+        <span style="color:#536b7e;font-weight:700">Rumus Nilai Akhir Aktif:</span>
+        <span id="activeFormulaText" style="color:#145b96;font-weight:700"></span>
+      </div>
+      <button class="btn secondary" style="padding:7px 12px;font-size:12px" onclick="openFormulaModal()">⚙ Ubah Perhitungan Rumus</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="field" style="min-width:180px">
+        <label id="assessmentLabel">Ulangan Harian ke-</label>
+        <input type="number" id="assessmentNo" min="1" max="50" value="1">
+      </div>
+      <div class="muted" id="selectionInfo"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn secondary" onclick="openImport()">📥 Import Nilai</button>
+        <button class="btn secondary" id="exportBtn" onclick="exportExcel()">⬇ Unduh Rekap Excel</button>
+        <button class="btn secondary" id="printExcelBtn" onclick="printFinalGradesExcel()">📊 Cetak Excel Nilai Akhir</button>
+        <button class="btn" id="saveBtn" onclick="saveGrades()">Simpan Nilai</button>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:55px">No.</th>
+            <th style="width:100px;text-align:center">NIS</th>
+            <th style="width:240px">Nama Siswa</th>
+            <th style="width:75px">Kelas</th>
+            <th style="width:130px">Nilai (0–100)</th>
+            <th style="width:110px">Status</th>
+            <th style="width:240px">Nilai Akhir &amp; Cek</th>
+          </tr>
+        </thead>
+        <tbody id="studentRows">
+          <tr><td colspan="7" class="empty">Memuat data siswa…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="message" class="message"></div>
+  </section>
+
+  <!-- MODAL IMPORT NILAI -->
+  <div id="importModal" class="importbox hidden" onclick="if(event.target===this)closeImport()">
+    <div class="importpanel">
+      <h2 style="margin-top:0">📥 Import Nilai</h2>
+      <p class="muted">Paste nilai dari Excel/Google Sheets. Format yang didukung: <b>1 kolom nilai</b> (sesuai urutan siswa di tabel) atau <b>2 kolom NIS dan Nilai</b> (dicocokkan berdasarkan NIS). Jika menyalin tabel dengan beberapa kolom, letakkan NIS di kolom pertama dan nilai di kolom terakhir.</p>
+      <textarea id="importText" placeholder="Paste nilai di sini…&#10;85&#10;90&#10;78"></textarea>
+      <div class="preview" id="importPreview">Belum ada data untuk diperiksa.</div>
+      <div class="importactions">
+        <button class="btn secondary" onclick="closeImport()">Batal</button>
+        <button class="btn secondary" onclick="previewImport()">Periksa Data</button>
+        <button class="btn" onclick="applyImport()">Terapkan ke Tabel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH RUMUS NILAI AKHIR -->
+  <div id="formulaModal" class="importbox hidden" onclick="if(event.target===this)closeFormulaModal()">
+    <div class="importpanel">
+      <h2 style="margin-top:0">⚙ Ubah Perhitungan Rumus Nilai Akhir</h2>
+      <p class="muted">Pengaturan rumus disimpan ke Google Spreadsheet untuk akun dan mata pelajaran yang dipilih sehingga tetap sama saat dibuka dari perangkat lain.</p>
+
+      <label class="radio-card" id="cardModeCombined">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <input type="radio" name="formulaMode" value="combined" onchange="toggleFormulaMode()" style="margin-top:3px">
+          <div>
+            <b>Mode 1: Gabungan UH &amp; Tugas (Standar Sekolah)</b>
+            <div class="muted" style="margin-top:3px">Semua nilai UH dan Tugas dirata-ratakan menjadi satu nilai formatif, lalu dihitung: <code>(2 × Rata-rata UH&amp;Tugas + ASTS + ASAS) ÷ 4</code>. Minimal ada salah satu UH atau Tugas, ditambah ASTS dan ASAS.</div>
+          </div>
+        </div>
+      </label>
+
+      <label class="radio-card" id="cardModeWeighted">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <input type="radio" name="formulaMode" value="weighted" onchange="toggleFormulaMode()" style="margin-top:3px">
+          <div style="width:100%">
+            <b>Mode 2: Bobot Terpisah (Rata-rata UH &amp; Rata-rata Tugas Dibedakan)</b>
+            <div class="muted" style="margin-top:3px">Tentukan persentase atau rasio bobot masing-masing komponen (misalnya: UH 30%, Tugas 20%, ASTS 25%, ASAS 25%). Komponen dengan bobot <b>0</b> tidak diwajibkan terisi.</div>
+            <div class="weight-grid" id="weightInputsBox" style="margin-top:12px">
+              <div class="field">
+                <label>Bobot Rata-rata UH</label>
+                <input type="number" id="wUH" min="0" max="100" step="any" value="30">
+              </div>
+              <div class="field">
+                <label>Bobot Rata-rata Tugas</label>
+                <input type="number" id="wTugas" min="0" max="100" step="any" value="20">
+              </div>
+              <div class="field">
+                <label>Bobot ASTS</label>
+                <input type="number" id="wASTS" min="0" max="100" step="any" value="25">
+              </div>
+              <div class="field">
+                <label>Bobot ASAS</label>
+                <input type="number" id="wASAS" min="0" max="100" step="any" value="25">
+              </div>
+            </div>
+            <div id="weightTotalNote" class="muted" style="margin-top:8px;font-weight:700"></div>
+          </div>
+        </div>
+      </label>
+
+      <div class="importactions">
+        <button class="btn secondary" id="resetFormulaBtn" onclick="resetFormulaDefault()">Reset ke Standar Sekolah</button>
+        <button class="btn secondary" onclick="closeFormulaModal()">Batal</button>
+        <button class="btn" id="saveFormulaBtn" onclick="saveFormulaConfig()">Simpan &amp; Terapkan Rumus</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Daftar Nilai SMP Negeri 1 Semanu · Terhubung ke Google Spreadsheet Sekolah</footer>
+</main>
+
+<script>
+// =========================================================================
+// TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT SPREADSHEET BARU DI BAWAH INI:
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxagpW_QGUf_F5iLVSBfTAh2MktOWgSyDUvhC4e6Dv1uslDuLalMNvZCCRau39uEDuBPA/exec';
+// =========================================================================
+
+const USER_KEY = 'smpn1semanu_user_email_v1';
+const API_KEY = 'smpn1semanu_api_url_v1';
+
+const DEFAULT_FORMULA = {
+  mode: 'combined',
+  wUH: 30,
+  wTugas: 20,
+  wASTS: 25,
+  wASAS: 25
+};
+
+let profile = null, students = [], grades = {}, activeType = 'UH', appData = null;
+let formulaCfg = { ...DEFAULT_FORMULA };
+const $ = id => document.getElementById(id);
+
+function normalizeFormula(raw) {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_FORMULA };
+  const mode = raw.mode === 'weighted' ? 'weighted' : 'combined';
+  const wUH = Number(raw.wUH);
+  const wTugas = Number(raw.wTugas);
+  const wASTS = Number(raw.wASTS);
+  const wASAS = Number(raw.wASAS);
+  return {
+    mode,
+    wUH: Number.isFinite(wUH) && wUH >= 0 ? wUH : DEFAULT_FORMULA.wUH,
+    wTugas: Number.isFinite(wTugas) && wTugas >= 0 ? wTugas : DEFAULT_FORMULA.wTugas,
+    wASTS: Number.isFinite(wASTS) && wASTS >= 0 ? wASTS : DEFAULT_FORMULA.wASTS,
+    wASAS: Number.isFinite(wASAS) && wASAS >= 0 ? wASAS : DEFAULT_FORMULA.wASAS
+  };
+}
+
+function getFormulaDescription(cfg = formulaCfg) {
+  if (cfg.mode === 'weighted') {
+    const total = cfg.wUH + cfg.wTugas + cfg.wASTS + cfg.wASAS;
+    const parts = [];
+    if (cfg.wUH > 0) parts.push(`${cfg.wUH}×Rata2 UH`);
+    if (cfg.wTugas > 0) parts.push(`${cfg.wTugas}×Rata2 Tugas`);
+    if (cfg.wASTS > 0) parts.push(`${cfg.wASTS}×ASTS`);
+    if (cfg.wASAS > 0) parts.push(`${cfg.wASAS}×ASAS`);
+    return `Bobot Terpisah: (${parts.join(' + ')}) ÷ ${total}`;
+  }
+  return 'Standar Sekolah: (2 × Rata-rata UH&Tugas + ASTS + ASAS) ÷ 4';
+}
+
+function updateFormulaBanner() {
+  const el = $('activeFormulaText');
+  if (el) el.textContent = getFormulaDescription(formulaCfg);
+}
+
+function openFormulaModal() {
+  document.querySelectorAll('input[name="formulaMode"]').forEach(r => {
+    r.checked = (r.value === formulaCfg.mode);
+  });
+  $('wUH').value = formulaCfg.wUH;
+  $('wTugas').value = formulaCfg.wTugas;
+  $('wASTS').value = formulaCfg.wASTS;
+  $('wASAS').value = formulaCfg.wASAS;
+  toggleFormulaMode();
+  $('formulaModal').classList.remove('hidden');
+}
+
+function closeFormulaModal() {
+  $('formulaModal').classList.add('hidden');
+}
+
+function toggleFormulaMode() {
+  const mode = document.querySelector('input[name="formulaMode"]:checked')?.value || 'combined';
+  $('cardModeCombined').classList.toggle('active', mode === 'combined');
+  $('cardModeWeighted').classList.toggle('active', mode === 'weighted');
+  ['wUH', 'wTugas', 'wASTS', 'wASAS'].forEach(id => {
+    $(id).disabled = (mode !== 'weighted');
+  });
+  updateWeightNote();
+}
+
+function updateWeightNote() {
+  const total = (Number($('wUH').value) || 0) + (Number($('wTugas').value) || 0) + (Number($('wASTS').value) || 0) + (Number($('wASAS').value) || 0);
+  $('weightTotalNote').textContent = `Total bobot saat ini: ${total}` + (total === 100 ? ' (Persentase 100%)' : total > 0 ? ' (Rasio pembagi otomatis ÷ ' + total + ')' : ' (Total bobot tidak boleh 0)');
+  $('weightTotalNote').style.color = total > 0 ? '#16834a' : '#b42318';
+}
+
+async function persistFormulaToServer(newCfg) {
+  const mapel = $('mapel')?.value || '*';
+  const r = await callJsonp('saveFormula', { mapel, formula: newCfg });
+  formulaCfg = normalizeFormula(r.formula || newCfg);
+  updateFormulaBanner();
+  refreshAllFinalSummary();
+  return r;
+}
+
+async function resetFormulaDefault() {
+  const btn = $('resetFormulaBtn');
+  btn.disabled = true;
+  try {
+    await persistFormulaToServer({ ...DEFAULT_FORMULA, mode: 'combined' });
+    closeFormulaModal();
+    showMessage('Rumus dikembalikan ke Standar Sekolah dan tersimpan di Spreadsheet.', true);
+  } catch (e) {
+    showMessage('Gagal menyimpan reset rumus: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function saveFormulaConfig() {
+  const mode = document.querySelector('input[name="formulaMode"]:checked')?.value || 'combined';
+  let candidate;
+
+  if (mode === 'weighted') {
+    const wUH = Number($('wUH').value);
+    const wTugas = Number($('wTugas').value);
+    const wASTS = Number($('wASTS').value);
+    const wASAS = Number($('wASAS').value);
+    if ([wUH, wTugas, wASTS, wASAS].some(v => !Number.isFinite(v) || v < 0)) {
+      alert('Bobot harus berupa angka 0 atau lebih.');
+      return;
+    }
+    const total = wUH + wTugas + wASTS + wASAS;
+    if (total <= 0) {
+      alert('Total bobot seluruh komponen harus lebih dari 0.');
+      return;
+    }
+    candidate = { mode: 'weighted', wUH, wTugas, wASTS, wASAS };
+  } else {
+    candidate = { ...DEFAULT_FORMULA, mode: 'combined' };
+  }
+
+  const btn = $('saveFormulaBtn');
+  btn.disabled = true;
+  btn.textContent = 'Menyimpan…';
+  try {
+    await persistFormulaToServer(candidate);
+    closeFormulaModal();
+    showMessage('Rumus nilai akhir berhasil disimpan ke Spreadsheet.', true);
+  } catch (e) {
+    showMessage('Gagal menyimpan rumus ke Spreadsheet: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Simpan & Terapkan Rumus';
+  }
+}
+
+function getApiUrl() {
+  if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+    return APPS_SCRIPT_URL.trim();
+  }
+  const manual = $('manualApiUrl')?.value.trim() || localStorage.getItem(API_KEY) || '';
+  if (manual && manual.startsWith('https://script.google.com/')) {
+    localStorage.setItem(API_KEY, manual);
+    return manual;
+  }
+  throw new Error('URL Web App Google Apps Script belum diisi dengan benar.');
+}
+
+function checkApiConfig() {
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+    $('apiWarning').classList.remove('hidden');
+    const savedUrl = localStorage.getItem(API_KEY);
+    if (savedUrl) $('manualApiUrl').value = savedUrl;
+  }
+}
+
+function callJsonp(action, params = {}) {
+  return new Promise((resolve, reject) => {
+    let url;
+    try {
+      url = getApiUrl();
+    } catch (e) {
+      return reject(e);
+    }
+
+    const cbName = 'gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    const flatParams = {
+      action,
+      email: profile ? profile.email : (params.email || ''),
+      callback: cbName
+    };
+
+    Object.keys(params).forEach(k => {
+      if (k === 'email') return;
+      flatParams[k] = typeof params[k] === 'object' ? JSON.stringify(params[k]) : params[k];
+    });
+
+    const qs = new URLSearchParams(flatParams);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Koneksi ke server habis waktu (timeout). Pastikan Web App di-deploy dengan akses "Anyone" (Siapa saja).'));
+    }, 30000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = function(data) {
+      cleanup();
+      if (!data || !data.ok) {
+        reject(new Error((data && data.error) || 'Terjadi kesalahan pada server.'));
+      } else {
+        resolve(data);
+      }
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error('Gagal terhubung ke Apps Script. Pastikan kode Apps Script terbaru sudah di-Deploy ulang sebagai "New version".'));
+    };
+
+    script.src = url + (url.includes('?') ? '&' : '?') + qs.toString();
+    document.body.appendChild(script);
+  });
+}
+
+function escapeHtml(v) {
+  return String(v??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showMessage(t, ok = false) {
+  const el = $('message');
+  el.textContent = t;
+  el.className = 'message ' + (ok ? 'ok' : 'err');
+}
+
+function setBusy(v) {
+  $('saveBtn').disabled = !!v;
+  $('saveBtn').textContent = v ? 'Menyimpan ke Spreadsheet…' : 'Simpan Nilai';
+}
+
+function fillSelect(id, items) {
+  const el = $(id);
+  el.innerHTML = '';
+  items.forEach(v => {
+    const o = document.createElement('option');
+    o.value = v;
+    o.textContent = v;
+    el.appendChild(o);
+  });
+}
+
+async function handleLogin() {
+  const email = $('loginEmail').value.trim().toLowerCase();
+  const errEl = $('loginErr');
+  errEl.style.display = 'none';
+
+  if (!email) {
+    errEl.textContent = 'Silakan pilih atau ketik email akun sekolah Anda.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Memeriksa akun ke server…';
+
+  try {
+    const data = await callJsonp('getInitialData', { email });
+    localStorage.setItem(USER_KEY, data.profile.email);
+    startApp(data);
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Masuk & Hubungkan ke Database';
+  }
+}
+
+function logout() {
+  localStorage.removeItem(USER_KEY);
+  profile = null;
+  $('app').classList.add('hidden');
+  $('topUserBox').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+}
+
+async function startApp(data) {
+  appData = data;
+  profile = data.profile;
+
+  $('loginView').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('topUserBox').classList.remove('hidden');
+
+  $('greeting').textContent = 'Selamat datang, ' + profile.nama;
+  $('profileInfo').textContent = profile.email;
+  $('topUser').textContent = profile.email;
+  $('rolePill').textContent = profile.role === 'ADMIN' ? 'ADMINISTRATOR SEKOLAH' : 'GURU';
+  $('studentCount').textContent = appData.studentCount;
+
+  if (appData.teachers && appData.teachers.length) {
+    const qa = $('quickAccount');
+    const currentVal = qa.value;
+    qa.innerHTML = '<option value="">-- Pilih Nama Guru / Admin Sekolah --</option>';
+    appData.teachers.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t.email;
+      opt.textContent = t.label;
+      qa.appendChild(opt);
+    });
+    qa.value = currentVal;
+  }
+
+  fillSelect('mapel', appData.subjects);
+  fillSelect('kelas', appData.classes);
+  if (appData.settings?.TahunAjaran) $('tahun').value = appData.settings.TahunAjaran;
+  if (appData.settings?.SemesterDefault) $('semester').value = appData.settings.SemesterDefault;
+
+  formulaCfg = normalizeFormula(appData.formula);
+  updateFormulaBanner();
+  await loadStudents();
+}
+
+function params() {
+  return {
+    tahun: $('tahun').value,
+    semester: $('semester').value,
+    mapel: $('mapel').value,
+    kelas: $('kelas').value
+  };
+}
+
+async function loadStudents() {
+  if (!profile) return;
+  if (!$('mapel').value || !$('kelas').value) {
+    $('studentRows').innerHTML = '<tr><td colspan="7" class="empty">Data Mata Pelajaran atau Kelas belum tersedia di Spreadsheet.</td></tr>';
+    $('completeFinalCount').textContent = '0';
+    return;
+  }
+  $('studentRows').innerHTML = '<tr><td colspan="7" class="empty">Mengambil data dari Google Spreadsheet…</td></tr>';
+  try {
+    const r = await callJsonp('getStudentsAndGrades', params());
+    students = r.students || [];
+    grades = r.grades || {};
+    if (r.formula) {
+      formulaCfg = normalizeFormula(r.formula);
+      updateFormulaBanner();
+    }
+    $('studentCount').textContent = students.length;
+    $('filledCount').textContent = countFilled();
+    $('selectionInfo').textContent = $('mapel').value + ' · ' + $('kelas').value + ' · ' + $('semester').value + ' ' + $('tahun').value;
+    renderRows();
+    $('message').className = 'message';
+  } catch (e) {
+    $('studentRows').innerHTML = '<tr><td colspan="7" class="empty" style="color:#b42318">' + escapeHtml(e.message) + '</td></tr>';
+    showMessage(e.message);
+  }
+}
+
+function countFilled() {
+  let n = 0;
+  Object.values(grades).forEach(g => Object.values(g).forEach(x => {
+    if (x.nilai !== '' && x.nilai !== null) n++;
+  }));
+  return n;
+}
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+function avg(arr) {
+  return arr.length ? round2(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+}
+
+function fmtNum(v) {
+  return v === null || v === '' || typeof v === 'undefined'
+    ? '—'
+    : Number(v).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+}
+
+function computeStudentFinal(nis, draftOverride = null) {
+  const g = grades[nis] || {};
+  const uh = [];
+  const tugas = [];
+  let asts = null;
+  let asas = null;
+  let hasInvalid = false;
+
+  const activeNo = ['ASTS', 'ASAS'].includes(activeType) ? 1 : Math.max(1, Number($('assessmentNo').value) || 1);
+  const activeKey = activeType + '_' + activeNo;
+
+  Object.keys(g).forEach(k => {
+    if (draftOverride !== null && k === activeKey) return;
+    const item = g[k];
+    const num = Number(item.nilai);
+    if (item.nilai !== '' && item.nilai !== null && Number.isFinite(num) && num >= 0 && num <= 100) {
+      if (item.jenis === 'UH') uh.push(num);
+      else if (item.jenis === 'TUGAS') tugas.push(num);
+      else if (item.jenis === 'ASTS') asts = num;
+      else if (item.jenis === 'ASAS') asas = num;
+    }
+  });
+
+  if (draftOverride !== null) {
+    const raw = String(draftOverride).trim().replace(',', '.');
+    if (raw !== '') {
+      const num = Number(raw);
+      if (!Number.isFinite(num) || num < 0 || num > 100) {
+        hasInvalid = true;
+      } else {
+        if (activeType === 'UH') uh.push(num);
+        else if (activeType === 'TUGAS') tugas.push(num);
+        else if (activeType === 'ASTS') asts = num;
+        else if (activeType === 'ASAS') asas = num;
+      }
+    }
+  }
+
+  const avgUh = avg(uh);
+  const avgTugas = avg(tugas);
+  const missing = [];
+  let nilaiAkhir = null;
+
+  if (formulaCfg.mode === 'weighted') {
+    if (formulaCfg.wUH > 0 && avgUh === null) missing.push('UH');
+    if (formulaCfg.wTugas > 0 && avgTugas === null) missing.push('Tugas');
+    if (formulaCfg.wASTS > 0 && asts === null) missing.push('ASTS');
+    if (formulaCfg.wASAS > 0 && asas === null) missing.push('ASAS');
+
+    const totalW = formulaCfg.wUH + formulaCfg.wTugas + formulaCfg.wASTS + formulaCfg.wASAS;
+    if (!hasInvalid && missing.length === 0 && totalW > 0) {
+      const weightedSum =
+        (formulaCfg.wUH > 0 ? formulaCfg.wUH * avgUh : 0) +
+        (formulaCfg.wTugas > 0 ? formulaCfg.wTugas * avgTugas : 0) +
+        (formulaCfg.wASTS > 0 ? formulaCfg.wASTS * asts : 0) +
+        (formulaCfg.wASAS > 0 ? formulaCfg.wASAS * asas : 0);
+      nilaiAkhir = round2(weightedSum / totalW);
+    }
+  } else {
+    const meanAll = avg(uh.concat(tugas));
+    if (meanAll === null) missing.push('UH/Tugas');
+    if (asts === null) missing.push('ASTS');
+    if (asas === null) missing.push('ASAS');
+    if (!hasInvalid && missing.length === 0) {
+      nilaiAkhir = round2((meanAll * 2 + asts + asas) / 4);
+    }
+  }
+
+  const isComplete = !hasInvalid && missing.length === 0 && nilaiAkhir !== null;
+
+  return {
+    nilaiAkhir,
+    isComplete,
+    hasInvalid,
+    missing,
+    avgUh,
+    avgTugas,
+    asts,
+    asas,
+    uhCount: uh.length,
+    tugasCount: tugas.length
+  };
+}
+
+function updateRowFinalCell(nis, draftValue = null) {
+  const cell = document.querySelector(`.final-cell[data-nis="${CSS.escape(nis)}"]`);
+  const input = document.querySelector(`.score[data-nis="${CSS.escape(nis)}"]`);
+  if (!cell) return computeStudentFinal(nis, draftValue);
+
+  const info = computeStudentFinal(nis, draftValue);
+  if (input) {
+    input.classList.toggle('invalid', info.hasInvalid);
+  }
+
+  const parts = [
+    `UH(${info.uhCount}): ${fmtNum(info.avgUh)}`,
+    `Tgs(${info.tugasCount}): ${fmtNum(info.avgTugas)}`,
+    `ASTS: ${fmtNum(info.asts)}`,
+    `ASAS: ${fmtNum(info.asas)}`
+  ];
+
+  let badgeHtml = '';
+  if (info.hasInvalid) {
+    badgeHtml = `<span class="badge err">Input Tidak Valid</span>`;
+  } else if (info.isComplete) {
+    badgeHtml = `<span class="badge ok">Sesuai / Lengkap</span>`;
+  } else {
+    badgeHtml = `<span class="badge warn">Belum: ${escapeHtml(info.missing.join(', '))}</span>`;
+  }
+
+  cell.innerHTML = `
+    <div class="final-box">
+      <span class="final-val">${info.isComplete ? fmtNum(info.nilaiAkhir) : '—'}</span>
+      ${badgeHtml}
+    </div>
+    <span class="final-sub">${parts.join(' · ')}</span>
+  `;
+
+  return info;
+}
+
+function refreshAllFinalSummary() {
+  let completeCount = 0;
+  document.querySelectorAll('.score').forEach(el => {
+    const info = updateRowFinalCell(el.dataset.nis, el.value);
+    if (info.isComplete) completeCount++;
+  });
+  $('completeFinalCount').textContent = completeCount;
+}
+
+function chooseType(type, btn) {
+  activeType = type;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === btn));
+  const labels = { UH: 'Ulangan Harian ke-', TUGAS: 'Tugas ke-', ASTS: 'Nilai ASTS', ASAS: 'Nilai ASAS' };
+  $('assessmentLabel').textContent = labels[type];
+  $('assessmentNo').disabled = ['ASTS', 'ASAS'].includes(type);
+  if ($('assessmentNo').disabled) $('assessmentNo').value = 1;
+  renderRows();
+}
+
+function renderRows() {
+  const body = $('studentRows');
+  const no = ['ASTS', 'ASAS'].includes(activeType) ? 1 : Math.max(1, Number($('assessmentNo').value) || 1);
+  if (!students.length) {
+    body.innerHTML = '<tr><td colspan="7" class="empty">Tidak ada siswa aktif pada rombel ini.</td></tr>';
+    $('completeFinalCount').textContent = '0';
+    return;
+  }
+  body.innerHTML = students.map((s, i) => {
+    const item = grades[s.nis]?.[activeType + '_' + no];
+    const val = item ? item.nilai : '';
+    return `<tr>
+      <td class="num">${i + 1}</td>
+      <td style="text-align:center">${escapeHtml(s.nis)}</td>
+      <td style="max-width:240px"><b>${escapeHtml(s.nama)}</b></td>
+      <td>${escapeHtml(s.kelas)}</td>
+      <td><input class="score" type="number" min="0" max="100" step="0.01" data-nis="${escapeHtml(s.nis)}" value="${val === '' ? '' : escapeHtml(val)}" placeholder="0–100"></td>
+      <td><span class="status ${item ? 'saved' : ''}">${item ? 'Tersimpan' : 'Belum diisi'}</span></td>
+      <td class="final-cell" data-nis="${escapeHtml(s.nis)}"></td>
+    </tr>`;
+  }).join('');
+
+  document.querySelectorAll('.score').forEach(el => {
+    el.addEventListener('input', () => refreshAllFinalSummary());
+  });
+
+  refreshAllFinalSummary();
+}
+
+async function saveGrades() {
+  if (!students.length) return;
+  const ke = ['ASTS', 'ASAS'].includes(activeType) ? 1 : Math.max(1, Number($('assessmentNo').value) || 1);
+  const rows = [...document.querySelectorAll('.score')].map(el => ({ nis: el.dataset.nis, nilai: el.value }));
+  const filled = rows.filter(x => x.nilai !== '');
+
+  if (filled.some(x => !Number.isFinite(Number(x.nilai)) || Number(x.nilai) < 0 || Number(x.nilai) > 100)) {
+    showMessage('Nilai harus berupa angka 0 sampai 100.');
+    return;
+  }
+
+  setBusy(true);
+  try {
+    const r = await callJsonp('saveGrades', { ...params(), jenis: activeType, ke, rows });
+    await loadStudents();
+    showMessage(r.message, true);
+  } catch (e) {
+    showMessage(e.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function openImport() {
+  $('importText').value = '';
+  $('importPreview').textContent = 'Belum ada data untuk diperiksa.';
+  $('importModal').classList.remove('hidden');
+  $('importText').focus();
+}
+
+function closeImport() {
+  $('importModal').classList.add('hidden');
+}
+
+function parseImport() {
+  const raw = $('importText').value.trim();
+  if (!raw) return { items: [], errors: ['Data kosong.'] };
+  const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const items = [], errors = [];
+  const nisSet = new Set(students.map(s => String(s.nis)));
+  const multi = lines.some(x => x.includes('\t'));
+
+  if (!multi) {
+    if (lines.length > students.length) errors.push(`Jumlah baris (${lines.length}) melebihi siswa (${students.length}).`);
+    lines.forEach((v, i) => {
+      if (i >= students.length) return;
+      const val = v.replace(',', '.');
+      if (val === '' || !Number.isFinite(Number(val)) || Number(val) < 0 || Number(val) > 100) {
+        errors.push(`Baris ${i + 1}: nilai "${v}" tidak valid.`);
+      } else {
+        items.push({ nis: students[i].nis, nama: students[i].nama, nilai: Number(val), row: i + 1 });
+      }
+    });
+  } else {
+    lines.forEach((line, i) => {
+      const cols = line.split('\t').map(x => x.trim());
+      if (cols.length < 2) {
+        errors.push(`Baris ${i + 1}: perlu NIS dan nilai.`);
+        return;
+      }
+      const nis = cols[0];
+      const valRaw = cols[cols.length - 1].replace(',', '.');
+      if (!nisSet.has(nis)) {
+        if (i === 0 && /nis|nama|nilai/i.test(line)) return;
+        errors.push(`Baris ${i + 1}: NIS ${nis} tidak ditemukan pada kelas terpilih.`);
+        return;
+      }
+      if (!Number.isFinite(Number(valRaw)) || Number(valRaw) < 0 || Number(valRaw) > 100) {
+        errors.push(`Baris ${i + 1}: nilai "${cols[cols.length - 1]}" tidak valid.`);
+        return;
+      }
+      items.push({ nis, nama: students.find(s => String(s.nis) === nis)?.nama || '', nilai: Number(valRaw), row: i + 1 });
+    });
+  }
+  return { items, errors };
+}
+
+function previewImport() {
+  const r = parseImport();
+  $('importPreview').textContent = `Data valid: ${r.items.length} siswa\nKesalahan: ${r.errors.length}${r.errors.length ? '\n- ' + r.errors.join('\n- ') : '\nSemua data dapat diterapkan.'}`;
+  return r;
+}
+
+function applyImport() {
+  const r = previewImport();
+  if (!r.items.length) {
+    showMessage('Tidak ada nilai valid untuk diterapkan.');
+    return;
+  }
+  const map = new Map(r.items.map(x => [String(x.nis), String(x.nilai)]));
+  document.querySelectorAll('.score').forEach(el => {
+    if (map.has(String(el.dataset.nis))) el.value = map.get(String(el.dataset.nis));
+  });
+  refreshAllFinalSummary();
+  closeImport();
+  showMessage(`${r.items.length} nilai berhasil dimasukkan ke tabel dan nilai akhir diperbarui. Periksa lalu klik Simpan Nilai.`, true);
+}
+
+function downloadBase64File(base64, mime, filename) {
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const blob = new Blob([bytes], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function exportExcel() {
+  const btn = $('exportBtn');
+  btn.disabled = true;
+  btn.textContent = 'Menyiapkan Excel…';
+  try {
+    const r = await callJsonp('exportExcel', { ...params(), formula: formulaCfg });
+    downloadBase64File(r.base64, r.mime, r.filename);
+    showMessage('Rekap Excel berhasil diunduh sesuai rumus aktif.', true);
+  } catch (e) {
+    showMessage(e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⬇ Unduh Rekap Excel';
+  }
+}
+
+function buildFinalGradesXlsxBase64() {
+  const p = params();
+  const headmaster = (appData?.settings?.KepalaSekolah) || '........................................';
+  const headmasterNip = (appData?.settings?.NIPKepalaSekolah) || '............................................';
+  const teacherName = profile?.nama || '................................';
+
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const numCell = v => (v === null || v === '' || typeof v === 'undefined' || !Number.isFinite(Number(v)))
+    ? `<td class="c">-</td>`
+    : `<td class="n">${Number(v).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</td>`;
+
+  const bodyRows = students.map((s, i) => {
+    const draftInput = document.querySelector(`.score[data-nis="${CSS.escape(s.nis)}"]`);
+    const info = computeStudentFinal(s.nis, draftInput ? draftInput.value : null);
+    const statusText = info.isComplete ? 'Lengkap' : 'Belum (' + info.missing.join(', ') + ')';
+    return `<tr>
+      <td class="c">${i + 1}</td>
+      <td class="c text">${esc(s.nis)}</td>
+      <td class="l">${esc(s.nama)}</td>
+      ${numCell(info.avgUh)}
+      ${numCell(info.avgTugas)}
+      ${numCell(info.asts)}
+      ${numCell(info.asas)}
+      ${numCell(info.nilaiAkhir)}
+      <td class="c">${esc(statusText)}</td>
+    </tr>`;
+  }).join('');
+
+  const html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:x="urn:schemas-microsoft-com:office:excel"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<xml>
+  <x:ExcelWorkbook>
+    <x:ExcelWorksheets>
+      <x:ExcelWorksheet>
+        <x:Name>Daftar Nilai Akhir</x:Name>
+        <x:WorksheetOptions>
+          <x:DisplayGridlines/>
+          <x:PageSetup>
+            <x:Layout x:Orientation="Landscape"/>
+          </x:PageSetup>
+        </x:WorksheetOptions>
+      </x:ExcelWorksheet>
+    </x:ExcelWorksheets>
+  </x:ExcelWorkbook>
+</xml>
+<style>
+  body{font-family:Arial,sans-serif;font-size:11pt;color:#111}
+  .title{font-size:14pt;font-weight:bold;text-align:center}
+  .sub{font-size:12pt;font-weight:bold;text-align:center}
+  .period{font-size:10pt;text-align:center;margin-bottom:10px}
+  .meta{font-size:10.5pt;font-weight:bold}
+  table.grid{border-collapse:collapse;width:100%}
+  table.grid th,table.grid td{border:1px solid #333;padding:5px 7px}
+  table.grid th{background:#DCEEFF;color:#174F7A;font-weight:bold;text-align:center}
+  td.c{text-align:center}
+  td.l{text-align:left}
+  td.n{text-align:center;font-weight:bold}
+  td.text{mso-number-format:"\\@"}
+  .note{font-size:9.5pt;color:#444;padding-top:6px}
+  .sign-head{text-align:center;font-weight:normal;padding-top:14px}
+  .sign-name{text-align:center;font-weight:bold;text-decoration:underline;padding-top:46px}
+  .sign-nip{text-align:center}
+</style>
+</head>
+<body>
+  <table>
+    <tr><td colspan="9" class="title">DAFTAR NILAI AKHIR MATA PELAJARAN</td></tr>
+    <tr><td colspan="9" class="sub">SMP NEGERI 1 SEMANU</td></tr>
+    <tr><td colspan="9" class="period">TAHUN AJARAN ${esc(p.tahun)} · SEMESTER ${esc(p.semester)}</td></tr>
+    <tr>
+      <td colspan="4" class="meta">Mata Pelajaran: ${esc(p.mapel)}</td>
+      <td colspan="5" class="meta">Kelas: ${esc(p.kelas)}</td>
+    </tr>
+    <tr><td colspan="9"></td></tr>
+  </table>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>NIS</th>
+        <th>Nama Siswa</th>
+        <th>Rata-rata UH</th>
+        <th>Rata-rata Tugas</th>
+        <th>ASTS</th>
+        <th>ASAS</th>
+        <th>Nilai Akhir</th>
+        <th>Status Cek</th>
+      </tr>
+    </thead>
+    <tbody>${bodyRows}</tbody>
+  </table>
+  <table>
+    <tr><td colspan="9" class="note">Rumus Nilai Akhir = ${esc(getFormulaDescription(formulaCfg))}. Nilai akhir kosong apabila komponen wajib belum lengkap.</td></tr>
+    <tr><td colspan="9"></td></tr>
+    <tr>
+      <td colspan="5"></td>
+      <td colspan="4" style="text-align:right">Semanu, ....................................</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="sign-head">Mengetahui,<br>Kepala Sekolah</td>
+      <td></td>
+      <td colspan="4" class="sign-head">Guru Mata Pelajaran</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="sign-name">${esc(headmaster)}</td>
+      <td></td>
+      <td colspan="4" class="sign-name">${esc(teacherName)}</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="sign-nip">NIP. ${esc(headmasterNip)}</td>
+      <td></td>
+      <td colspan="4" class="sign-nip">NIP. ............................................</td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  const utf8Bytes = new TextEncoder().encode(html);
+  let bin = '';
+  for (let i = 0; i < utf8Bytes.length; i++) bin += String.fromCharCode(utf8Bytes[i]);
+  return btoa(bin);
+}
+
+function printFinalGradesExcel() {
+  if (!students.length) {
+    showMessage('Tidak ada data siswa untuk dicetak.');
+    return;
+  }
+  const btn = $('printExcelBtn');
+  btn.disabled = true;
+  btn.textContent = 'Menyiapkan Excel Nilai Akhir…';
+  try {
+    const p = params();
+    const base64 = buildFinalGradesXlsxBase64();
+    const safeMapel = String(p.mapel || 'Mapel').replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '');
+    const safeKelas = String(p.kelas || 'Kelas').replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '');
+    const safeTahun = String(p.tahun || '').replace(/\//g, '-');
+    const filename = `Daftar_Nilai_Akhir_${safeMapel}_${safeKelas}_${safeTahun}_${p.semester || ''}.xls`;
+    downloadBase64File(base64, 'application/vnd.ms-excel', filename);
+    showMessage('File Excel Daftar Nilai Akhir berhasil diunduh sesuai rumus aktif.', true);
+  } catch (e) {
+    showMessage('Gagal membuat Excel daftar nilai akhir: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📊 Cetak Excel Nilai Akhir';
+  }
+}
+
+['tahun', 'semester', 'mapel', 'kelas', 'assessmentNo'].forEach(id => {
+  $(id).addEventListener('change', () => {
+    if (id === 'assessmentNo') renderRows();
+    else loadStudents();
+  });
+});
+
+['wUH', 'wTugas', 'wASTS', 'wASAS'].forEach(id => {
+  $(id).addEventListener('input', updateWeightNote);
+});
+
+$('loginEmail').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLogin();
+});
+
+checkApiConfig();
+updateFormulaBanner();
+const savedEmail = localStorage.getItem(USER_KEY);
+if (savedEmail) {
+  $('loginEmail').value = savedEmail;
+  handleLogin();
+}
+</script>
+</body>
+</html>
